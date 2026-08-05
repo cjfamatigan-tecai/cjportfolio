@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+
+# Dependencies (Puppeteer, used only for local screenshot QA)
+node_modules/
+
+# Local screenshot output
+temporary screenshots/
