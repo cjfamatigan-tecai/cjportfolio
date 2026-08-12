@@ -11,3 +11,7 @@ node_modules/
 
 # Local screenshot output
 temporary screenshots/
+
+# Local backups
+index.portfolio.bak-*.html
+index.html.bak-*
