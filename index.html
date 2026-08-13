@@ -409,6 +409,83 @@
     .btn-dk-outline:hover { border-color: var(--dk-muted); background: var(--avail-bg); transform: translateY(-1px); }
 
     /* ================================================================
+       CONTACT / EMAIL MODAL (device-agnostic email choice)
+    ================================================================ */
+    .email-modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(8, 6, 16, 0.72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+    .email-modal-overlay.open { opacity: 1; visibility: visible; }
+    .email-modal {
+      position: relative; width: 100%; max-width: 440px;
+      background: var(--contact-card-bg);
+      border: 1px solid var(--contact-card-bord); border-radius: 22px;
+      padding: 34px 30px 26px; text-align: center;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.55),
+                  0 24px 64px var(--accent-glow-1), 0 8px 28px var(--accent-glow-2);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .email-modal-overlay.open .email-modal { transform: translateY(0) scale(1); }
+    .email-modal::before {
+      content: ''; position: absolute; inset: 0; border-radius: 22px; pointer-events: none;
+      background: radial-gradient(320px circle at 50% 0%, var(--accent-glow-1), transparent 65%);
+    }
+    .email-modal > * { position: relative; }
+    .email-modal-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 10px;
+    }
+    .email-modal-title {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--contact-h2); margin-bottom: 20px;
+    }
+    .email-modal-addr {
+      display: block; width: 100%;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--contact-card-bord); border-radius: 12px;
+      padding: 13px 16px; margin-bottom: 20px;
+      font-size: 14px; font-weight: 600; color: var(--contact-val); letter-spacing: 0.01em; word-break: break-all;
+    }
+    .email-modal-actions { display: flex; flex-direction: column; gap: 11px; }
+    .email-modal-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; border-radius: 13px; padding: 14px 18px;
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em;
+      cursor: pointer; text-decoration: none; border: 1.5px solid transparent;
+      transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+    .email-modal-btn svg { flex-shrink: 0; }
+    .email-modal-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-glow-1); }
+    .email-modal-btn:active { transform: translateY(0); }
+    .email-modal-btn--primary {
+      background: var(--accent-grad); color: #FFFFFF;
+      box-shadow: 0 10px 28px var(--accent-glow-1), 0 4px 14px var(--accent-glow-2);
+    }
+    .email-modal-btn--primary:hover { transform: translateY(-1px); opacity: 0.94; box-shadow: 0 14px 36px var(--accent-glow-1), 0 6px 18px var(--accent-glow-2); }
+    .email-modal-btn--ghost {
+      background: rgba(255,255,255,0.02); color: var(--contact-val); border-color: var(--contact-card-bord);
+    }
+    .email-modal-btn--ghost:hover { transform: translateY(-1px); border-color: var(--dk-muted); background: rgba(255,255,255,0.05); }
+    .email-modal-btn.copied { border-color: var(--accent-2); color: var(--dk-text); background: rgba(228, 68, 156, 0.08); }
+    .email-modal-note { font-size: 11px; color: var(--dk-muted); line-height: 1.6; margin-top: 18px; }
+    .email-modal-close {
+      position: absolute; top: 16px; right: 16px; z-index: 2;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--contact-card-bord); color: var(--dk-muted); cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, transform 200ms ease, border-color 150ms ease;
+    }
+    .email-modal-close:hover { background: rgba(255,255,255,0.08); color: var(--dk-text); border-color: var(--dk-muted); transform: rotate(90deg); }
+    .email-modal-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-glow-1); }
+    @media (prefers-reduced-motion: reduce) {
+      .email-modal-overlay, .email-modal, .email-modal-btn, .email-modal-close { transition: opacity 120ms ease; transform: none; }
+    }
+
+    /* ================================================================
        THEME TOGGLE BUTTON
     ================================================================ */
     .theme-btn {
@@ -1047,8 +1124,12 @@
           Threat Intelligence &amp; Technical Support Specialist
         </p>
 
+        <p style="color:var(--lt-muted); font-size:15px; line-height:1.78; max-width:440px;" class="mb-4">
+          I hunt down malware, fraud, and social-engineering threats, then turn what I find into defenses and plain-English answers that keep people and their systems safe.
+        </p>
+
         <p style="color:var(--lt-muted); font-size:15px; line-height:1.78; max-width:440px;" class="mb-10">
-          Vigilant and detail-driven, I specialize in threat intelligence, malware analysis, and defensive security research, paired with a strong customer and technical support background. I help teams stay ahead of fraud, scams, and security risk while keeping every customer taken care of.
+          These days I'm building something new almost every day, from security tooling to full web apps. I love taking a messy problem and shaping it into something people actually use.
         </p>
 
         <div class="flex flex-wrap gap-3">
@@ -1612,8 +1693,8 @@
           <p style="color:var(--contact-val); font-size:13px; font-weight:600;">San Pedro, Laguna</p>
         </div>
         <div>
-          <p style="color:var(--contact-lbl); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;" class="mb-1.5">Local Time</p>
-          <p style="color:var(--contact-val); font-size:13px; font-weight:600;" class="live-clock">Loading</p>
+          <p style="color:var(--contact-lbl); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;" class="mb-1.5">Local Date &amp; Time</p>
+          <p style="color:var(--contact-val); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;" id="dateStrip">Loading…</p>
         </div>
         <div>
           <p style="color:var(--contact-lbl); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em;" class="mb-1.5">Status</p>
@@ -1676,7 +1757,7 @@
 
     <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6" style="font-size:12px; color:var(--footer-text);">
       <span>&copy; <span id="footer-year"></span> Christian Jay Famatigan. All rights reserved.</span>
-      <span>Designed and built in the Philippines 🇵🇭</span>
+      <span>Working with direction, exceeding your expectation</span>
       <a href="#hero" class="hover:opacity-70 transition-opacity" style="color:inherit;">Back to top ↑</a>
     </div>
 
@@ -1783,6 +1864,25 @@
     document.querySelectorAll('.live-clock').forEach(el => el.textContent = ph);
   }
   updateClock(); setInterval(updateClock, 1000);
+
+  /* ---- Live San Pedro (Asia/Manila) date + time (Contact "Local Date & Time" field, #dateStrip) ----
+     Same timeZone: 'Asia/Manila' basis as the navbar clock, so they never disagree.
+     Builds "Weekday, Month D, YYYY · h:mm:ss AM/PM" from formatToParts and ticks every second. */
+  (function () {
+    var el = document.getElementById('dateStrip');
+    if (!el) return;
+    var fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Manila', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+    });
+    function tick() {
+      var p = {};
+      fmt.formatToParts(new Date()).forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+      el.textContent = p.weekday + ', ' + p.month + ' ' + p.day + ', ' + p.year + ' · ' +
+                       p.hour + ':' + p.minute + ':' + p.second + ' ' + p.dayPeriod;
+    }
+    tick(); setInterval(tick, 1000);
+  })();
 
   /* ---- Smooth scroll ---- */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -2115,6 +2215,120 @@
   canvas.addEventListener('touchstart', function(e){e.preventDefault();jump();},{passive:false});
   document.addEventListener('keydown', function(e){if(e.code==='Space'||e.code==='ArrowUp'){const r=canvas.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){e.preventDefault();jump();}}});
 })();
+</script>
+
+<!-- ================================================================
+     CONTACT / EMAIL MODAL
+================================================================ -->
+<div class="email-modal-overlay" id="emailModal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle" aria-hidden="true">
+  <div class="email-modal">
+    <button class="email-modal-close" id="emailModalClose" type="button" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <p class="email-modal-eyebrow">// Send a Message</p>
+    <h3 class="email-modal-title" id="emailModalTitle">Reach CJ</h3>
+    <div class="email-modal-addr" id="emailModalAddr">cjfamatigan@gmail.com</div>
+    <div class="email-modal-actions">
+      <a class="email-modal-btn email-modal-btn--primary" id="emailModalGmail" href="#" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="email-modal-btn-label">Compose in Gmail</span>
+      </a>
+      <a class="email-modal-btn email-modal-btn--ghost" id="emailModalMailto" href="mailto:cjfamatigan@gmail.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+        <span class="email-modal-btn-label">Open Mail App</span>
+      </a>
+      <button class="email-modal-btn email-modal-btn--ghost" id="emailModalCopy" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="email-modal-btn-label">Copy Address</span>
+      </button>
+    </div>
+    <p class="email-modal-note">Gmail needs sign-in · Mail app uses your default client · Copy works everywhere</p>
+  </div>
+</div>
+
+<script>
+  /* ---- Contact email modal ----
+     Every mailto: link on the page (hero "Email Me", the Contact tile, the footer icon) opens this
+     modal instead of firing mailto: directly. This avoids the confusing desktop mailto: handoff
+     (which dumped users on the Google account chooser / google.com). The modal gives an explicit
+     choice: Compose in Gmail (web compose, new tab), Open Mail App (native mailto:, phones get the
+     Gmail-app prompt), or Copy Address. The mailto: hrefs remain in the HTML as the no-JS fallback. */
+  (function () {
+    var modal = document.getElementById('emailModal');
+    if (!modal) return;
+    var closeBtn = document.getElementById('emailModalClose');
+    var gmailBtn = document.getElementById('emailModalGmail');
+    var mailtoBtn = document.getElementById('emailModalMailto');
+    var copyBtn = document.getElementById('emailModalCopy');
+    var copyLabel = copyBtn.querySelector('.email-modal-btn-label');
+    var addrEl = document.getElementById('emailModalAddr');
+    var SUBJECT = 'Let’s work together';
+    var lastFocus = null, copyTimer = null;
+
+    function configure(addr) {
+      addrEl.textContent = addr;
+      gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) + '&su=' + encodeURIComponent(SUBJECT);
+      mailtoBtn.href = 'mailto:' + addr;
+    }
+    function resetCopy() {
+      if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+      copyBtn.classList.remove('copied');
+      copyLabel.textContent = 'Copy Address';
+    }
+    function openModal(addr) {
+      configure(addr || 'cjfamatigan@gmail.com');
+      resetCopy();
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      gmailBtn.focus();
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      resetCopy();
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    // Wire every trigger mailto: link (skip the modal's own buttons so they still work normally).
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      if (modal.contains(link)) return;
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(link.getAttribute('href').slice(7).split('?')[0]);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+    gmailBtn.addEventListener('click', function () { setTimeout(closeModal, 80); });
+    mailtoBtn.addEventListener('click', function () { setTimeout(closeModal, 80); });
+
+    copyBtn.addEventListener('click', function () {
+      var addr = addrEl.textContent;
+      function done() {
+        copyBtn.classList.add('copied');
+        copyLabel.textContent = 'Copied!';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(resetCopy, 1800);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = addr; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, fallback);
+      } else { fallback(); }
+    });
+  })();
 </script>
 
 </body>
