@@ -1,43 +1,29 @@
-# NEØNGRID Arcade
+# CJ WebPort
 
-A single-file, neon cyber-arcade website. Eight fully-playable browser games, no build step, no dependencies to run.
-
-## Games
-
-| Game | Type | Controls |
-|------|------|----------|
-| Neon Snake | Arcade | WASD / Arrows / swipe |
-| 2048 | Puzzle | Arrows / swipe |
-| Brick Blaster | Arcade | Mouse / drag / ← → |
-| Jet Flap | Arcade | Space / click / tap |
-| Memory Grid | Puzzle | Click |
-| Grid Duel (Tic-Tac-Toe vs unbeatable AI) | Strategy | Click |
-| Neon Pong (vs CPU) | Arcade | Mouse / drag / ↑ ↓ |
-| Mole Rush | Arcade | Click / tap |
-
-High scores are saved per-device in `localStorage`. A dark (default) and light theme are both included, toggled from the navbar and persisted.
+Personal portfolio site for **Christian Jay Famatigan** — Threat Intelligence & Technical Support Specialist.
 
 ## Structure
 
 ```
-index.html   Entire site — HTML + inline CSS + inline JS. Google Fonts (Orbitron, Space Grotesk) via CDN.
-serve.mjs    Zero-dependency Node static dev server.
+index.html            Single-file site (HTML + inline CSS + inline JS, Tailwind via CDN)
+brand_assets/          Headshot used in the hero section
+serve.mjs              Zero-dependency local dev server (Node built-ins only)
 ```
 
-No frameworks, no trackers. Every game is hand-written vanilla JavaScript (canvas + DOM).
+There is no build step and no npm dependencies — the page is entirely self-contained aside from two CDN links (Tailwind CSS and Google Fonts).
 
 ## Running locally
 
-Open `index.html` directly in a browser, or run a local server:
+Requires only Node.js (any recent version).
 
 ```bash
-node serve.mjs      # http://localhost:3000
+node serve.mjs
 ```
+
+Then open `http://localhost:3000` in a browser.
+
+You can also just open `index.html` directly in a browser without a server, though a local server is recommended so the relative asset path resolves consistently.
 
 ## Deploying
 
-Any static host works (Netlify, GitHub Pages, Vercel, etc.) — point it at the repo root; no build command needed.
-
----
-
-_The previous portfolio site is preserved as `index.portfolio.bak-20260807.html`._
+Any static host works (Netlify, GitHub Pages, Vercel, etc.) — just point it at the repository root; no build command is needed.

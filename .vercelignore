@@ -1,0 +1,11 @@
+# Upload only the site itself
+node_modules
+temporary screenshots
+.env*
+.netlify
+.vscode
+.gitignore
+*.md
+*.mjs
+package.json
+package-lock.json

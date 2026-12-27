@@ -15,3 +15,8 @@ temporary screenshots/
 # Local backups
 index.portfolio.bak-*.html
 index.html.bak-*
+
+# Private and deploy files
+.env*
+.vercel
+.netlify

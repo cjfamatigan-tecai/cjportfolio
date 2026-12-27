@@ -11,6 +11,7 @@ Single-file portfolio site (`index.html`) for Christian Jay Famatigan, Threat In
    - [About](#about)
    - [Services](#services)
    - [Projects](#projects)
+   - [Video Gallery](#video-gallery)
    - [Tools](#tools)
    - [Skills](#skills)
    - [Experience](#experience)
@@ -25,7 +26,8 @@ Single-file portfolio site (`index.html`) for Christian Jay Famatigan, Threat In
 
 ## Stack & File Layout
 - `index.html` — everything (markup, CSS, JS) in one file.
-- `brand_assets/UpdatedCJ.png` — hero portrait, referenced via relative path.
+- `brand_assets/UpdatedCJ-web.jpg` (720px copy of `UpdatedCJ.png`) — hero portrait, referenced via relative path.
+- `.vercelignore` — keeps docs, scripts, screenshots and `node_modules` out of the Vercel upload. Publish with `vercel deploy --prod` from this folder.
 - `serve.mjs` — zero-dependency Node static file server for local preview (`node serve.mjs`, defaults to port 3000; override with `PORT=xxxx`).
 - Fonts: Google Fonts "Plus Jakarta Sans" (all weights used).
 - Styling: Tailwind CSS via CDN for layout/utility classes, combined with custom CSS classes (defined in the `<style>` block) for anything bespoke — cards, buttons, nav, badges, the dashboard mockup, etc.
@@ -44,21 +46,21 @@ The theme preference is toggled client-side (see [Interactive Behaviors](#intera
 ## Sections
 
 ### Navbar
-Sticky, floating glass pill (`.nav-capsule`) with: monogram/name, nav links (Home, Services, Projects, Experience, Skills, Play, Contact), a live San Pedro, Laguna clock, a Google Translate language switcher, a light/dark theme toggle, and a "Work with Me" CTA. Collapses to a hamburger + slide-down panel below `md`.
+Sticky, floating glass pill (`.nav-capsule`) with: monogram/name, nav links (Home, Services, Experience, Projects, Tools, Skills, Play, Contact; Tools jumps to `#tools`), a live San Pedro, Laguna clock, a Google Translate language switcher, a light/dark theme toggle, and a "Work with Me" CTA. Collapses to a hamburger + slide-down panel below `md`.
 
-The desktop nav capsule wrapper is `max-w-6xl` (not `max-w-5xl`) — it was widened when the "Projects" link was added because the extra link pushed the row past its old width, causing "CJ Famatigan" and "Play ✦" to wrap onto two lines. `.monogram` and `.nav-link` also carry `white-space: nowrap` for the same reason. Don't shrink this container or remove those rules without re-checking the nav fits at `md`/`lg` widths.
+The desktop nav capsule wrapper is `max-w-[1160px]` (widened from 1090px when the "Tools" link was added, so "Work with Me" keeps its right-hand padding) — it was widened when the "Projects" link was added because the extra link pushed the row past its old width, causing "CJ Famatigan" and "Play ✦" to wrap onto two lines. `.monogram` and `.nav-link` also carry `white-space: nowrap` for the same reason. Don't shrink this container or remove those rules without re-checking the nav fits at `md`/`lg` widths.
 
 ### Hero
-`id="hero"`. Full-bleed dark section with an animated shooting-stars `<canvas>` background (hidden in light mode) and two ambient radial-gradient glows. Headline "Building the **Future**." (gradient-highlighted last word), a bold role eyebrow line ("Threat Intelligence & Technical Support Specialist"), a **two-paragraph first-person intro** (paragraph 1 = what he does / who he protects, paragraph 2 = a "building something new almost every day" beat), three CTAs (WhatsApp, LinkedIn, Email), and a circular rotating-ring photo (`brand_assets/UpdatedCJ.png`) with a "3+ yrs of experience" badge. Below the fold: a 4-cell stats bar (Years Exp / Companies / Core Skills / Tools Used).
+`id="hero"`. Full-bleed dark section with an animated shooting-stars `<canvas>` background (hidden in light mode) and two ambient radial-gradient glows. Headline "Building the **Future**." (gradient-highlighted last word), a bold role eyebrow line ("Threat Intelligence & Technical Support Specialist"), a **two-paragraph first-person intro** (paragraph 1 = what he does / who he protects, paragraph 2 = the creative side: web apps, browser games, video editing, and AI dramas), three CTAs (WhatsApp, LinkedIn, Email), and a circular rotating-ring photo (`brand_assets/UpdatedCJ.png`) with a "3+ yrs of experience" badge. Below the fold: a 4-cell stats bar (Years Exp / Companies / Core Skills / Tools Used). **Featured work:** under the photo (below the buttons on phones), three tilted poster cards (`.hero-work`: Video Editing, AI Drama, Aurora Retail Store Dashboard; images in `brand_assets/hero/`) jump to Projects and open the matching slide. Their labels read Video Edits, AI Drama and Website (globe icon). `data-project` must equal the project title in the `projects` array. A "See all my work" link sits below.
 
 ### About
 `id="about"`. Light section — bio paragraph plus a checklist grid (`.check-item`) of quick facts/traits.
 
 ### Services
-`id="services"`. Dark, glow section. A 3-column bento grid of `.svc-card` tiles (one `featured` double-width card, six standard) describing the seven service offerings (Threat Intelligence & Research, Malware & Reverse-Engineering Analysis, Fraud & Social-Engineering Defense, Account & Network Security Support, Customer & Technical Support, Incident Documentation & Reporting, Software Engineering).
+`id="services"`. Dark, glow section. A 3-column bento grid of `.svc-card` tiles (one `featured` double-width card, seven standard) describing the eight service offerings (Threat Intelligence & Research, Malware & Reverse-Engineering Analysis, Fraud & Social-Engineering Defense, Account & Network Security Support, Customer & Technical Support, Incident Documentation & Reporting, Software Engineering, Video Editing & AI Content).
 
 ### Projects
-`id="projects"`. Dark, glow section between Services and Tools (also linked in the navbar, desktop + mobile), matching Services' background/typography tokens. Header: a "Projects" eyebrow, an "Things I've built" heading, and a "GHL & Web App Projects" category chip. Presented as a **one-at-a-time carousel**, not a vertical stack (full-height cards made the section too much scrolling).
+`id="projects"`. Dark, glow section between Services and Tools (also linked in the navbar, desktop + mobile), matching Services' background/typography tokens. Header: a "Projects" eyebrow, an "Things I've built" heading, and a "Web Apps, Video & AI Projects" category chip. Presented as a **one-at-a-time carousel**, not a vertical stack (full-height cards made the section too much scrolling).
 
 **Data-driven — one reusable card, no per-project HTML.** Unlike the rest of the site, this section renders a *single* `.proj-card` shell and swaps its contents on the fly from a JS `projects` array (defined near the bottom of `index.html`, just above the carousel IIFE). The array is the source of truth; there is no duplicated markup per project. Each real entry is a plain object:
 
@@ -80,7 +82,9 @@ The final entry is the permanent closing slide and uses `comingSoon: true` (with
 1. **Aurora Retail Store Dashboard** — secure account & order portal, live on Vercel. Image `brand_assets/AuroraShopLogo.png`, CTA "Visit live dashboard" → `https://cjfamatigan-dashboard.vercel.app`. Stats: `Secure · Account & Order Access`, `Live · Deployed on Vercel`.
 2. **NEØNGRID Arcade** — browser cyber-arcade packing **9** neon games, live on Vercel. Image `brand_assets/NeongridArcade.png`, CTA "Play the arcade" → `https://cjfamatigan-minigame.vercel.app/`. Stats: `9 · Neon Games`, `Live · Deployed on Vercel`.
 3. **Flux Workspace** — all-in-one workspace (tasks, calendar, analytics, documents in one secure workspace), live on Render. Image `brand_assets/FluxWorkspace.png` (a screenshot of the live sign-in page), CTA "Visit live workspace" → `https://flux-rhwx.onrender.com/`. Stats: `Secure · Workspace Access`, `Live · Deployed on Render`.
-4. **More Projects Coming Soon** — `comingSoon: true`, always kept last; CTA "Have a project in mind? Let's talk" → `#contact`.
+4. **Video Editing** — three vertical car reels (Reveal, The Details, After Dark). Thumbnail `brand_assets/VideoEditing.jpg` with a play button; it and the CTA "Watch the edits" open the [Video Gallery](#video-gallery). Stats: clip count (automatic) and `9:16 · Vertical Format`.
+5. **AI Drama** — AI-made vertical drama series, currently Episodes 1 to 4 of The Owner. Thumbnail `brand_assets/AIDrama-series.jpg` has a streaming-service look (built from the series poster, no third-party logo), and `streamStyle: true` swaps the round play button for a white "Play" button at the bottom. In its gallery each poster stays clear, with its own play button (`.vid-start`); the player bar appears once an episode starts, and the poster returns when it ends. Keep its key content in the middle square: desktop crops the sides, phones show them. The thumbnail and the CTA "Watch the episodes" open the [Video Gallery](#video-gallery). Stats: episode count (automatic) and `9:16 · Vertical Format`.
+6. **More Projects Coming Soon** — `comingSoon: true`, always kept last; CTA "Have a project in mind? Let's talk" → `#contact`.
 
 **To add a project:** append one object to the `projects` array **before** the `comingSoon` entry — nothing else to touch. Store its card image in `brand_assets/`. The dots, counter, peek labels, and wraparound all derive from `projects.length` automatically, so there's no HTML to duplicate and no JS to edit. Keep the `comingSoon` entry last.
 
@@ -95,8 +99,20 @@ The final entry is the permanent closing slide and uses `comingSoon: true` (with
 - `goTo(i)` wraps with `(i + projects.length) % projects.length` (next past the last wraps to the first, and vice-versa), adds a short `proj-fade` to the stage + image, then after 180ms swaps `index`, re-fills, and removes the fade. It's bound to both arrows, both peek buttons, and dot clicks (read via each dot's `data-index`).
 - **Everything scales with `projects.length`** — add or remove an entry and the dots, counter, peeks, and wraparound all adjust with no further changes.
 
+### Video Gallery
+Dialog (`#vidModal`) opened by any project entry that has a `videos` array instead of a `url`. Shows portrait players side by side on desktop and as a swipeable row on phones. Only clip metadata loads up front (so the sound control is active), the rest loads on play, one plays at a time, and closing (X, backdrop, Escape) stops playback.
+
+**Smooth playback:** while the gallery is open `body.vid-open` pauses the starfield, mini game and CSS animations. Don't add `backdrop-filter` to `.vid-overlay`, it makes playback stutter.
+
+**Saving clips:** the download button and right-click menu are disabled on gallery videos. This deters casual saving only, the files are still public URLs.
+
+**Replacing a clip:** give the new file a new name (e.g. `name-v2`) and update `file`. Reusing a name lets browsers mix cached parts of the old video with the new one, which can kill the sound.
+
+**To add a clip:** put `name.mp4` and a cover image `name.jpg` in `brand_assets/videos/`, then add `{ title: 'Clip Title', file: 'name' }` to `videoEdits` or `dramaEpisodes` (just above the `projects` array). Add `cover: 'other-name'` to use a different cover image; The Owner episodes use the series poster with the episode number (`the-owner-cover-N.jpg`). The line under the gallery title comes from the project's `videoSub`. The stat and gallery update themselves. Use web-sized files, for example:
+`ffmpeg -i input.mp4 -vf scale=720:-2 -c:v libx264 -crf 25 -maxrate 4M -bufsize 8M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart name.mp4`
+
 ### Tools
-`id="tools"`. Light section with two infinite auto-scrolling marquee carousels (opposite directions) of `.tool-pill` chips listing software/platforms used daily.
+`id="tools"`. Light section with two infinite auto-scrolling marquee carousels (opposite directions) of `.tool-pill` chips listing software/platforms used daily. Both rows move at the same speed: a small script sets each row's animation duration from its width (`PX_PER_SEC`, currently 80), so adding tools does not speed a row up. Each row holds two identical sets, so add a new tool to both. Each chip starts with a logo (about 22px) (`.tool-logo`) from `brand_assets/tools/`. Each chip links to the official website in a new tab (`<a class="tool-pill">`; links in the duplicate set have `tabindex="-1"`). Order Management System and Inventory Platforms are generic, so they use simple purple line icons and have no link. Each logo is a small living character (a "buddy"): a script wraps it in `.buddy` and adds eyes, arms, legs and a mouth in CSS, with the logo itself as the body and the face drawn inside it. They are flat 2D; change `zoom` on `.buddy` to resize them. They walk along with the row, blink, look at the mouse, and once a second one per row jumps, waves or dances (`EVERY_MS`, `ACTS`). Hovering a chip makes its buddy jump and smile. Only on-screen buddies (`.awake`) move, because animating every logo at once slowed the page badly. With reduced motion they stand still. On hover the logo gets a white tile so it stays visible on the gradient. Update the hero "Tools Used" stat when the list changes.
 
 ### Skills
 `id="skills"`. Light section, bordered top. Grid of capability copy plus `.skill-tag` pills.
@@ -129,7 +145,7 @@ All inline `<script>` tags at the bottom of the file:
 - Scroll progress bar (`#scrollProgress`) tied to page scroll position.
 - Mobile hamburger menu open/close.
 - Google Translate widget wired to the custom `.translate-btn` / `.translate-panel` language picker (bypasses Google's default UI chrome via CSS).
-- Shooting-stars canvas animation in the hero (dark mode only).
+- Shooting-stars canvas animation in the hero (dark mode only). Still stars are not drawn behind the small hero text (`measureText` / `behindText`), so a star never looks like a stray period. Shooting stars still pass behind it.
 - Projects carousel (`projects` array + `fill`/`goTo`) — see [Projects](#projects).
 - Mini-game canvas logic (jump mechanic, obstacle spawning, collision, high-score persistence).
 - **Email modal** — every `mailto:` link opens the [Email Modal](#email-modal) (Compose in Gmail / Open Mail App / Copy Address) instead of firing `mailto:` directly. Open/close, focus return, body-scroll lock, and clipboard-copy live in an IIFE just before `</body>`.
@@ -153,6 +169,50 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-28 (hero work) — Added three clickable featured-work posters to the hero so visitors see real projects on arrival, and made the role line larger and brighter.
+
+Last updated: 2026-12-28 (services and copy) — Added an eighth service, Video Editing & AI Content. Services and Tools subtitles now mention the creative work, the Tools heading no longer says "daily", and the hero "Companies" stat went from 3 to 4 to match Experience.
+
+Last updated: 2026-12-28 (tool buddies) — Tool logos are now small animated characters with eyes, arms and legs. They are small and flat 2D, so chips keep their original height. A glitch effect was tried first and removed before publishing.
+
+Last updated: 2026-12-28 (Twitch) — Renamed "Twitch Studio Beta" to "Twitch" in the Tools marquee (both copies). Link and tool count unchanged.
+
+Last updated: 2026-12-28 (tool links) — Every branded tool chip now opens its official website in a new tab, with keyboard focus and pressed states. Twitch Studio Beta points to twitch.tv.
+
+Last updated: 2026-12-28 (tool logos) — Added a logo to every tool (`brand_assets/tools/`) and six new tools in the first row (TikTok LIVE Studio, Roblox Studio, Twitch Studio Beta, Streamlabs, OBS Studio, YouTube). Both rows now hold 17 tools and the hero "Tools Used" stat went from 28 to 34.
+
+Last updated: 2026-12-28 (tools removed) — Removed Paoding and Blockaid Projector from the Tools marquee (both copies) and lowered the hero "Tools Used" stat from 30 to 28.
+
+Last updated: 2026-12-28 (tool name) — Renamed "Adobe Premiere" to "Adobe Premiere Pro" in the Tools marquee (both copies). Tool count unchanged at 30.
+
+Last updated: 2026-12-28 (polish) — Brighter gray text in both themes for readability (new `--hero-p` for the intro). Added a link preview (Open Graph tags + `brand_assets/share-preview.jpg`), meta description and tab icon (`brand_assets/favicon.png`). Hero photo now loads a small copy instead of the 3.1 MB original. Projects chip reads "Web Apps, Video & AI Projects". Fixed sideways scroll on phones caused by the spinning photo ring (`#hero { overflow-x: clip }`).
+
+Last updated: 2026-12-28 (captions) — AI Drama gallery captions shortened from "Episode N - The Owner" to "Episode N".
+
+Last updated: 2026-12-28 (AI Drama) — Added Episode 4 of The Owner, a streaming-style AI Drama thumbnail with a white Play button, and the series poster as the cover of every episode. The video gallery now fits four clips in one row on desktop.
+
+Last updated: 2026-12-28 (tools speed) — Both Tools rows now scroll at the same speed (80px per second; they were about 65 and 105), and the 6px jump at each loop is gone.
+
+Last updated: 2026-12-28 (stars) — Hero stars no longer appear behind the small hero text, where one could look like punctuation.
+
+Last updated: 2026-12-28 (intro) — Rewrote the two hero intro paragraphs to cover both the security/support work and the newer creative work (web apps, games, video editing, AI drama). Headline and role line unchanged.
+
+Last updated: 2026-12-28 (nav) — Added a "Tools" link between Projects and Skills in the desktop and mobile menus, pointing to `#tools`. Widened the nav capsule from 1090px to 1160px to make room. Fixed mobile menu links scrolling past their section: the menu now closes before the scroll position is calculated.
+
+Last updated: 2026-12-28 (tools, automation) — Added Zapier and n8n to the Tools marquee (second row, both copies) and raised the hero "Tools Used" stat from 28 to 30.
+
+Last updated: 2026-12-28 (tools) — Added DaVinci Resolve 21, ElevenLabs and Grok to the Tools marquee (second row, both copies) and raised the hero "Tools Used" stat from 25 to 28.
+
+Last updated: 2026-12-27 (later) — Added Episodes 2 and 3 of The Owner to **AI Drama**.
+
+Last updated: 2026-12-27 — Added the **AI Drama** project with Episode 1 - The Owner. The gallery subtitle is now set per project (`videoSub`), and a gallery with one clip keeps it phone-sized.
+
+Last updated: 2026-12-26 (tools) — Added Adobe Premiere, Adobe After Effects and CapCut to the Tools marquee (second row, both copies) and raised the hero "Tools Used" stat from 22 to 25.
+
+Last updated: 2026-12-26 (latest) — Added the **Video Editing** project with a video gallery dialog and three car reels (720p web copies in `brand_assets/videos/`). `serve.mjs` now serves `.mp4` with byte ranges so clips can be scrubbed locally.
+
+Last updated: 2026-12-26 — Restored the original galaxy design (starfield and shooting-stars hero, purple/pink glow) after trying a 70s poster and a black-and-white pixel version; both are kept in `../backup-70s-poster/` and `../backup-pixel-bw/`. Experience: the Yngen Datacom Corp dates now read "Feb 2024 - Sept 2026".
+
 Last updated: 2026-08-14 (latest) — Two small Contact/footer tweaks. (1) **Footer bottom-bar text** changed from "Designed and built in the Philippines 🇵🇭" to "Working with direction, exceeding your expectation". (2) **Merged the two realtime displays:** removed the standalone date-strip pill and folded its full date + time into the Contact card's meta row, relabelled **Local Date & Time** (`#dateStrip`). The navbar keeps its own time-only `.live-clock`; the meta field is now driven by the date IIFE (not `.live-clock`) and uses `tabular-nums` so the ticking seconds don't jitter the row. Removed the unused `.date-strip*` CSS. Renamed the doc section Live Date Strip → [Local Date & Time](#local-date--time) and updated the ToC, Contact section, and Interactive Behaviors. Verified headlessly (meta shows the real Manila date + ticking time; navbar clock still time-only; footer text updated).
 
 Last updated: 2026-08-14 (later) — Per preference, **replaced the live month calendar with a compact live date strip** (`.date-strip`). Removed all `.cal-*` CSS/markup/JS and added a centered glass pill with a pulsing accent dot and a per-second Asia/Manila line ("Friday, August 14, 2026 · 5:43:03 AM", tabular-nums). Same timezone basis as the clock. Verified headlessly (date part matches the actual Manila date; time ticks). Updated the [Live Date Strip](#live-date-strip) section, ToC, and Interactive Behaviors accordingly.

@@ -21,6 +21,7 @@ const MIME = {
   '.woff2':'font/woff2',
   '.ttf':  'font/ttf',
   '.json': 'application/json',
+  '.mp4':  'video/mp4',
   '.pdf':  'application/pdf',
 };
 
@@ -34,7 +35,15 @@ http.createServer((req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('404 Not found');
     } else {
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      const type = MIME[ext] || 'application/octet-stream';
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (range && +range[1] < data.length) {
+        const start = +range[1], end = Math.min(range[2] ? +range[2] : data.length - 1, data.length - 1);
+        res.writeHead(206, { 'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${data.length}`, 'Content-Length': end - start + 1 });
+        res.end(data.subarray(start, end + 1));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Content-Length': data.length });
       res.end(data);
     }
   });
