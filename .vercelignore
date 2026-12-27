@@ -9,3 +9,7 @@ temporary screenshots
 *.mjs
 package.json
 package-lock.json
+
+# Originals kept only on the computer (not used by the site)
+brand_assets/UpdatedCJ.png
+brand_assets/AIDrama.jpg

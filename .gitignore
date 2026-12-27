@@ -20,3 +20,7 @@ index.html.bak-*
 .env*
 .vercel
 .netlify
+
+# Originals kept only on the computer (not used by the site)
+brand_assets/UpdatedCJ.png
+brand_assets/AIDrama.jpg
