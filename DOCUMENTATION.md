@@ -46,12 +46,12 @@ The theme preference is toggled client-side (see [Interactive Behaviors](#intera
 ## Sections
 
 ### Navbar
-Sticky, floating glass pill (`.nav-capsule`) with: monogram/name, nav links (Home, Services, Experience, Projects, Tools, Skills, Play, Contact; Tools jumps to `#tools`), a live San Pedro, Laguna clock, a Google Translate language switcher, a light/dark theme toggle, and a "Work with Me" CTA. Collapses to a hamburger + slide-down panel below `md`.
+Sticky, floating glass pill (`.nav-capsule`) with: monogram/name, nav links in page order (Home, Projects, Services, Tools, Skills, Experience, Play, Contact; Tools jumps to `#tools`), a live San Pedro, Laguna clock, a Google Translate language switcher, a light/dark theme toggle, and a "Work with Me" CTA. Collapses to a hamburger + slide-down panel below `md`.
 
 The desktop nav capsule wrapper is `max-w-[1160px]` (widened from 1090px when the "Tools" link was added, so "Work with Me" keeps its right-hand padding) — it was widened when the "Projects" link was added because the extra link pushed the row past its old width, causing "CJ Famatigan" and "Play ✦" to wrap onto two lines. `.monogram` and `.nav-link` also carry `white-space: nowrap` for the same reason. Don't shrink this container or remove those rules without re-checking the nav fits at `md`/`lg` widths.
 
 ### Hero
-`id="hero"`. Full-bleed dark section with an animated shooting-stars `<canvas>` background (hidden in light mode) and two ambient radial-gradient glows. Headline "Building the **Future**." (gradient-highlighted last word), a bold role eyebrow line ("Threat Intelligence & Technical Support Specialist"), a **two-paragraph first-person intro** (paragraph 1 = what he does / who he protects, paragraph 2 = the creative side: web apps, browser games, video editing, and AI dramas), three CTAs (WhatsApp, LinkedIn, Email), and a circular rotating-ring photo (`brand_assets/UpdatedCJ.png`) with a "3+ yrs of experience" badge. Below the fold: a 4-cell stats bar (Years Exp / Companies / Core Skills / Tools Used). **Featured work:** under the photo (below the buttons on phones), three tilted poster cards (`.hero-work`: Video Editing, AI Drama, Aurora Retail Store Dashboard; images in `brand_assets/hero/`) jump to Projects and open the matching slide. Their labels read Video Edits, AI Drama and Website (globe icon). `data-project` must equal the project title in the `projects` array. A "See all my work" link sits below.
+`id="hero"`. Full-bleed dark section with an animated shooting-stars `<canvas>` background (hidden in light mode) and two ambient radial-gradient glows. Headline "Security mind. **Creative hands.**" (gradient on the second sentence), a bold role eyebrow line ("Threat Intelligence & Technical Support Specialist"), a **two-paragraph first-person intro** (paragraph 1 = what he does / who he protects, paragraph 2 = the creative side: web apps, browser games, video editing, and AI dramas), three CTAs (WhatsApp, LinkedIn, Email), and a circular rotating-ring photo (`brand_assets/UpdatedCJ.png`) with a "3+ yrs of experience" badge. Below the fold: a 4-cell stats bar (Years Exp / Companies / Core Skills / Tools Used). **Featured work:** under the photo (below the buttons on phones), three tilted poster cards (`.hero-work`: Video Editing, AI Drama, Aurora Retail Store Dashboard; images in `brand_assets/hero/`) jump to Projects and open the matching slide. Their labels read Video Edits, AI Drama and Website (globe icon). `data-project` must equal the project title in the `projects` array. A "See all my work" link sits below.
 
 ### About
 `id="about"`. Light section — bio paragraph plus a checklist grid (`.check-item`) of quick facts/traits.
@@ -60,7 +60,7 @@ The desktop nav capsule wrapper is `max-w-[1160px]` (widened from 1090px when th
 `id="services"`. Dark, glow section. A 3-column bento grid of `.svc-card` tiles (one `featured` double-width card, seven standard) describing the eight service offerings (Threat Intelligence & Research, Malware & Reverse-Engineering Analysis, Fraud & Social-Engineering Defense, Account & Network Security Support, Customer & Technical Support, Incident Documentation & Reporting, Software Engineering, Video Editing & AI Content).
 
 ### Projects
-`id="projects"`. Dark, glow section between Services and Tools (also linked in the navbar, desktop + mobile), matching Services' background/typography tokens. Header: a "Projects" eyebrow, an "Things I've built" heading, and a "Web Apps, Video & AI Projects" category chip. Presented as a **one-at-a-time carousel**, not a vertical stack (full-height cards made the section too much scrolling).
+`id="projects"`. Dark, glow section right after the hero (also linked in the navbar, desktop + mobile), matching Services' background/typography tokens. Header: a "Projects" eyebrow, an "Things I've built" heading, and a "Web Apps, Video & AI Projects" category chip. Presented as a **one-at-a-time carousel**, not a vertical stack (full-height cards made the section too much scrolling).
 
 **Data-driven — one reusable card, no per-project HTML.** Unlike the rest of the site, this section renders a *single* `.proj-card` shell and swaps its contents on the fly from a JS `projects` array (defined near the bottom of `index.html`, just above the carousel IIFE). The array is the source of truth; there is no duplicated markup per project. Each real entry is a plain object:
 
@@ -169,6 +169,8 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-28 (first impression) — Projects now comes right after the hero, menu and footer links follow the page order, the headline is "Security mind. Creative hands.", and the hero glow runs behind the menu bar.
+
 Last updated: 2026-12-28 (hero work) — Added three clickable featured-work posters to the hero so visitors see real projects on arrival, and made the role line larger and brighter.
 
 Last updated: 2026-12-28 (services and copy) — Added an eighth service, Video Editing & AI Content. Services and Tools subtitles now mention the creative work, the Tools heading no longer says "daily", and the hero "Companies" stat went from 3 to 4 to match Experience.

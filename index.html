@@ -280,7 +280,7 @@
        HERO NAME
     ================================================================ */
     .hero-name {
-      font-size: clamp(52px, 7.5vw, 92px);
+      font-size: clamp(36px, 11.6vw, 76px); white-space: nowrap;
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.0;
@@ -353,6 +353,9 @@
     /* ================================================================
        PHOTO BOX — zoom on hover
     ================================================================ */
+    #hero { margin-top: -78px; padding-top: 134px; }   /* slides under the 78px menu bar so the glow has no hard top edge */
+    /* Projects follows the dark hero, so fade its glow in instead of starting it at a hard line */
+    #projects::before, #projects::after { -webkit-mask: linear-gradient(transparent, #000 320px); mask: linear-gradient(transparent, #000 320px); }
     #hero { overflow-x: clip; }   /* the spinning ring's corners would otherwise widen the page on phones */
     .photo-ring {
       position: relative; width: 100%; max-width: 300px; aspect-ratio: 1/1;
@@ -1235,11 +1238,11 @@
       <a href="#hero" class="monogram">CJ Famatigan</a>
       <div class="hidden xl:flex items-center gap-7">
         <a href="#hero"       class="nav-link">Home</a>
-        <a href="#services"   class="nav-link">Services</a>
-        <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects"   class="nav-link">Projects</a>
+        <a href="#services"   class="nav-link">Services</a>
         <a href="#tools"      class="nav-link">Tools</a>
         <a href="#skills"     class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
         <a href="#game"       class="nav-link">Play ✦</a>
         <a href="#contact"    class="nav-link">Contact</a>
       </div>
@@ -1296,11 +1299,11 @@
   </div>
   <div id="mobile-menu" class="max-w-[1160px] mx-auto nav-capsule flex-col gap-1 mt-2 pb-2 pt-3 px-3 xl:hidden" style="border-radius:22px;">
     <a href="#hero"       class="nav-link block py-2 px-2 rounded-lg text-[14px]">Home</a>
-    <a href="#services"   class="nav-link block py-2 px-2 rounded-lg text-[14px]">Services</a>
-    <a href="#experience" class="nav-link block py-2 px-2 rounded-lg text-[14px]">Experience</a>
     <a href="#projects"   class="nav-link block py-2 px-2 rounded-lg text-[14px]">Projects</a>
+    <a href="#services"   class="nav-link block py-2 px-2 rounded-lg text-[14px]">Services</a>
     <a href="#tools"      class="nav-link block py-2 px-2 rounded-lg text-[14px]">Tools</a>
     <a href="#skills"     class="nav-link block py-2 px-2 rounded-lg text-[14px]">Skills</a>
+    <a href="#experience" class="nav-link block py-2 px-2 rounded-lg text-[14px]">Experience</a>
     <a href="#game"       class="nav-link block py-2 px-2 rounded-lg text-[14px]">Play ✦</a>
     <a href="#contact"    class="nav-link block py-2 px-2 rounded-lg text-[14px]">Contact</a>
   </div>
@@ -1309,7 +1312,7 @@
 <!-- ================================================================
      HERO  (shooting stars canvas lives here)
 ================================================================ -->
-<section id="hero" style="background:var(--hero-bg); position:relative;" class="px-6 md:px-10 pt-14 pb-0">
+<section id="hero" style="background:var(--hero-bg); position:relative;" class="px-6 md:px-10 pb-0">
   <canvas id="starsCanvas"></canvas>
 
   <div class="max-w-6xl mx-auto hero-content">
@@ -1317,14 +1320,14 @@
 
       <!-- LEFT -->
       <div class="flex flex-col justify-center pt-4 lg:pb-16 order-2 lg:order-1 lg:row-span-2">
-        <div class="avail-chip mb-8 self-start">
+        <div class="avail-chip mb-6 self-start">
           <span class="avail-dot"></span>
           Available for opportunities
         </div>
 
         <h1 class="hero-name mb-6">
-          Building the<br>
-          <span class="dim">Future.</span>
+          Security mind.<br>
+          <span class="dim">Creative hands.</span>
         </h1>
 
         <p style="color:var(--dk-text); font-size:16px; font-weight:600; letter-spacing:-0.01em;" class="mb-5">
@@ -1335,7 +1338,7 @@
           I track down malware, phishing, and online scams, then turn what I find into stronger defenses and answers anyone can understand. Working in both security and support taught me to stay calm, dig deeper, and keep things simple.
         </p>
 
-        <p style="color:var(--hero-p); font-size:15px; line-height:1.78; max-width:440px;" class="mb-10">
+        <p style="color:var(--hero-p); font-size:15px; line-height:1.78; max-width:440px;" class="mb-8">
           When I'm not chasing threats, I'm creating. I build web apps and browser games, edit fast-paced videos, and produce short dramas with AI. Give me a messy idea and I'll shape it into something people enjoy.
         </p>
 
@@ -1417,6 +1420,82 @@
         <p class="stat-num">34</p>
         <p class="stat-lbl">Tools Used</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PROJECTS (dark)
+================================================================ -->
+<section id="projects" style="background:var(--exp-bg);" class="glow-section px-6 md:px-10 py-20">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="sec-label sec-label-dk">Projects</p>
+      <h2 style="color:var(--exp-title); font-size:clamp(24px,3.5vw,36px); font-weight:800; letter-spacing:-0.03em;">
+        Things I've built
+      </h2>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="proj-category">
+        <span class="proj-category-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        Web Apps, Video &amp; AI Projects
+      </div>
+    </div>
+
+    <div class="proj-stage mx-auto" style="max-width:740px;">
+      <button class="proj-peek proj-peek-prev" id="proj-peek-prev" type="button" aria-label="Previous project">
+        <span class="proj-peek-label" id="proj-peek-prev-label"></span>
+      </button>
+      <button class="proj-peek proj-peek-next" id="proj-peek-next" type="button" aria-label="Next project">
+        <span class="proj-peek-label" id="proj-peek-next-label"></span>
+      </button>
+
+      <div class="proj-card">
+        <div class="proj-card-info" id="proj-info">
+          <h3 class="proj-title" id="proj-title"></h3>
+          <p class="proj-desc" id="proj-desc"></p>
+          <a href="#projects" class="proj-link" id="proj-link">
+            <span id="proj-link-label">Read about this</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div class="proj-stats" id="proj-stats">
+            <div class="proj-stat">
+              <p class="proj-stat-num" id="proj-stat1-num"></p>
+              <p class="proj-stat-lbl" id="proj-stat1-lbl"></p>
+            </div>
+            <div class="proj-stat">
+              <p class="proj-stat-num" id="proj-stat2-num"></p>
+              <p class="proj-stat-lbl" id="proj-stat2-lbl"></p>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card-media" id="proj-media">
+          <img id="proj-img" src="" alt="" />
+          <button class="proj-play" id="proj-play" type="button" aria-label="Watch the video edits">
+            <span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><b class="proj-play-txt">Play</b></span>
+          </button>
+          <div class="proj-coming-soon" id="proj-coming-soon">
+            <div class="proj-coming-soon-orb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="proj-coming-soon-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-controls">
+      <button class="proj-arrow" id="proj-prev" type="button" aria-label="Previous project">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="proj-dots" id="proj-dots"></div>
+      <span class="proj-counter" id="proj-counter"></span>
+      <button class="proj-arrow" id="proj-next" type="button" aria-label="Next project">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -1798,82 +1877,6 @@
 </section>
 
 <!-- ================================================================
-     PROJECTS (dark)
-================================================================ -->
-<section id="projects" style="background:var(--exp-bg);" class="glow-section px-6 md:px-10 py-20">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto">
-      <p class="sec-label sec-label-dk">Projects</p>
-      <h2 style="color:var(--exp-title); font-size:clamp(24px,3.5vw,36px); font-weight:800; letter-spacing:-0.03em;">
-        Things I've built
-      </h2>
-    </div>
-
-    <div class="flex justify-center">
-      <div class="proj-category">
-        <span class="proj-category-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </span>
-        Web Apps, Video &amp; AI Projects
-      </div>
-    </div>
-
-    <div class="proj-stage mx-auto" style="max-width:740px;">
-      <button class="proj-peek proj-peek-prev" id="proj-peek-prev" type="button" aria-label="Previous project">
-        <span class="proj-peek-label" id="proj-peek-prev-label"></span>
-      </button>
-      <button class="proj-peek proj-peek-next" id="proj-peek-next" type="button" aria-label="Next project">
-        <span class="proj-peek-label" id="proj-peek-next-label"></span>
-      </button>
-
-      <div class="proj-card">
-        <div class="proj-card-info" id="proj-info">
-          <h3 class="proj-title" id="proj-title"></h3>
-          <p class="proj-desc" id="proj-desc"></p>
-          <a href="#projects" class="proj-link" id="proj-link">
-            <span id="proj-link-label">Read about this</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <div class="proj-stats" id="proj-stats">
-            <div class="proj-stat">
-              <p class="proj-stat-num" id="proj-stat1-num"></p>
-              <p class="proj-stat-lbl" id="proj-stat1-lbl"></p>
-            </div>
-            <div class="proj-stat">
-              <p class="proj-stat-num" id="proj-stat2-num"></p>
-              <p class="proj-stat-lbl" id="proj-stat2-lbl"></p>
-            </div>
-          </div>
-        </div>
-        <div class="proj-card-media" id="proj-media">
-          <img id="proj-img" src="" alt="" />
-          <button class="proj-play" id="proj-play" type="button" aria-label="Watch the video edits">
-            <span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><b class="proj-play-txt">Play</b></span>
-          </button>
-          <div class="proj-coming-soon" id="proj-coming-soon">
-            <div class="proj-coming-soon-orb">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <div class="proj-coming-soon-dots"><span></span><span></span><span></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj-controls">
-      <button class="proj-arrow" id="proj-prev" type="button" aria-label="Previous project">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="proj-dots" id="proj-dots"></div>
-      <span class="proj-counter" id="proj-counter"></span>
-      <button class="proj-arrow" id="proj-next" type="button" aria-label="Next project">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================
      EDUCATION (light)
 ================================================================ -->
 <section id="education" style="background:var(--edu-bg); border-top:1px solid var(--lt-bord);" class="px-6 md:px-10 py-20">
@@ -2001,10 +2004,10 @@
         <p class="footer-col-label">Explore</p>
         <nav class="flex flex-col gap-2.5" aria-label="Footer nav" style="font-size:13px; color:var(--footer-text);">
           <a href="#hero"       style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Home</a>
-          <a href="#services"   style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Services</a>
-          <a href="#experience" style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Experience</a>
           <a href="#projects"   style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Projects</a>
+          <a href="#services"   style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Services</a>
           <a href="#skills"     style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Skills</a>
+          <a href="#experience" style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Experience</a>
           <a href="#game"       style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Play</a>
           <a href="#contact"    style="color:inherit; width:fit-content;" class="hover:opacity-70 transition-opacity">Contact</a>
         </nav>
