@@ -169,6 +169,8 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-28 (Higgsfield) — Added Higgsfield AI to the Tools marquee (second row, both copies) with its logo and link, and raised the hero "Tools Used" stat from 34 to 35.
+
 Last updated: 2026-12-28 (first impression) — Projects now comes right after the hero, menu and footer links follow the page order, the headline is "Security mind. Creative hands.", and the hero glow runs behind the menu bar.
 
 Last updated: 2026-12-28 (hero work) — Added three clickable featured-work posters to the hero so visitors see real projects on arrival, and made the role line larger and brighter.
