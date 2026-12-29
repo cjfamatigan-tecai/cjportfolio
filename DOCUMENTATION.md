@@ -105,6 +105,8 @@ Dialog (`#vidModal`) opened by any project entry that has a `videos` array inste
 
 **Smooth playback:** while the gallery is open `body.vid-open` pauses the starfield, mini game and CSS animations. Don't add `backdrop-filter` to `.vid-overlay`, it makes playback stutter.
 
+**Full screen:** gallery videos use `object-fit: contain` in full screen, so the whole vertical frame is visible with black sides on wide screens. In the gallery itself they stay `cover`.
+
 **Saving clips:** the download button and right-click menu are disabled on gallery videos. This deters casual saving only, the files are still public URLs.
 
 **Replacing a clip:** give the new file a new name (e.g. `name-v2`) and update `file`. Reusing a name lets browsers mix cached parts of the old video with the new one, which can kill the sound.
@@ -170,6 +172,8 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-29 (full screen) — Gallery videos now show the whole frame in full screen instead of being cropped.
+
 Last updated: 2026-12-29 — Added Episode 5 to AI Drama and a new **Short Film** project (Nagkataon) whose thumbnail shows the full poster. The gallery shows five clips in one row on desktop.
 
 Last updated: 2026-12-28 (Higgsfield) — Added Higgsfield AI to the Tools marquee (second row, both copies) with its logo and link, and raised the hero "Tools Used" stat from 34 to 35.

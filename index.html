@@ -1113,7 +1113,10 @@
       display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000;
       border-radius: 16px; border: 1px solid #3A3A3A;
     }
-    .vid-item video:focus-visible { outline: 3px solid var(--accent-1); outline-offset: 3px; }
+    /* Full screen: show the whole frame, never crop it (separate rules, an unknown selector would void both) */
+    .vid-item video:fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain !important; border: 0; border-radius: 0; outline: none; }
+    .vid-item video:-webkit-full-screen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain !important; border: 0; border-radius: 0; outline: none; }
+    .vid-item video:focus-visible:not(:fullscreen) { outline: 3px solid var(--accent-1); outline-offset: 3px; }
     .vid-item { position: relative; }
     .vid-start {
       position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 9 / 16; border: none; border-radius: 16px;
