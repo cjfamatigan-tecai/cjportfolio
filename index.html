@@ -1075,6 +1075,9 @@
     .proj-card-media.is-stream .proj-play svg { width: 18px; height: 18px; }
     .proj-card-media.is-stream .proj-play-txt { display: inline; font-size: 14px; font-weight: 700; }
     @media (max-width: 767px) { .proj-card-media.is-stream .proj-play { padding-bottom: 3%; } .proj-card-media.is-stream .proj-play span { height: 29px; } }
+    /* Whole film poster shown: the Play pill sits in the empty strip under the credit */
+    .proj-card-media.is-poster .proj-play { padding-bottom: 6px; }
+    @media (max-width: 767px) { .proj-card-media.is-poster .proj-play { padding-bottom: 3px; } .proj-card-media.is-poster .proj-play span { height: 22px; padding: 0 9px; gap: 4px; } .proj-card-media.is-poster .proj-play svg { width: 12px; height: 12px; } .proj-card-media.is-poster .proj-play-txt { font-size: 11px; } }
     .proj-play:hover span { transform: scale(1.1); }
     .proj-play:active span { transform: scale(0.96); }
     .proj-play:focus-visible { outline: 3px solid var(--accent-1); outline-offset: -6px; border-radius: 20px; }
@@ -1101,6 +1104,10 @@
     .vid-title { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #E8E8E2; padding-right: 48px; }
     .vid-sub { font-size: 14px; line-height: 1.6; color: #B4B4AC; margin: 6px 0 22px; }
     .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    @media (min-width: 1100px) {   /* five or more clips: wider dialog, five in a row */
+      .vid-dialog:has(.vid-item:nth-child(5)) { max-width: 1160px; }
+      .vid-dialog:has(.vid-item:nth-child(5)) .vid-grid { grid-template-columns: repeat(5, 1fr); }
+    }
     .vid-item:only-child { width: 100%; max-width: 340px; margin: 0 auto; }   /* a lone clip stays phone-sized */
     .vid-item video {
       display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000;
@@ -2414,6 +2421,12 @@
       { title: 'Episode 2', file: 'episode-2-the-owner',    cover: 'the-owner-cover-2' },
       { title: 'Episode 3', file: 'episode-3-the-owner',    cover: 'the-owner-cover-3' },
       { title: 'Episode 4', file: 'episode-4-the-owner',    cover: 'the-owner-cover-4' },
+      { title: 'Episode 5', file: 'episode-5-the-owner',    cover: 'the-owner-cover-5' },
+    ];
+
+    /* Short films. The cover is the .jpg named like the video. */
+    const shortFilms = [
+      { title: 'Nagkataon (Coincidence)', file: 'nagkataon' },
     ];
 
     const projects = [
@@ -2466,6 +2479,18 @@
         linkText: 'Watch the episodes',
       },
       {
+        title: 'Short Film',
+        desc: "Nagkataon, which means coincidence, is a short romance film I created with AI. Two strangers share a waiting shed in the rain, then keep meeting by chance until they start to wonder if it is destiny. Filipino at heart, with English subtitles. Press play to watch the film.",
+        stat1n: '2 min', stat1l: 'Running Time',
+        stat2n: '9:16', stat2l: 'Vertical Format',
+        img: 'brand_assets/ShortFilm-nagkataon.jpg',
+        posterFit: true,     // thumbnail shows the whole poster, so the Play button sits lower
+        streamStyle: true,
+        videos: shortFilms,
+        videoSub: 'A short film made with AI. Turn your sound on.',
+        linkText: 'Watch the film',
+      },
+      {
         title: 'More Projects Coming Soon',
         desc: 'Projects are on the way',
         comingSoon: true,
@@ -2510,6 +2535,7 @@
       mediaEl.classList.toggle('is-coming-soon', !!p.comingSoon);
       mediaEl.classList.toggle('has-videos', !!p.videos);
       mediaEl.classList.toggle('is-stream', !!p.streamStyle);
+      mediaEl.classList.toggle('is-poster', !!p.posterFit);
       if (p.videos) {
         document.getElementById('proj-play').setAttribute('aria-label', p.linkText);
         p.videos.forEach(v => { new Image().src = `brand_assets/videos/${v.cover || v.file}.jpg`; });   // covers ready before the gallery opens
