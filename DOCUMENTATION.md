@@ -84,7 +84,7 @@ The final entry is the permanent closing slide and uses `comingSoon: true` (with
 3. **Flux Workspace** — all-in-one workspace (tasks, calendar, analytics, documents in one secure workspace), live on Render. Image `brand_assets/FluxWorkspace.png` (a screenshot of the live sign-in page), CTA "Visit live workspace" → `https://flux-rhwx.onrender.com/`. Stats: `Secure · Workspace Access`, `Live · Deployed on Render`.
 4. **Video Editing** — three vertical car reels (Reveal, The Details, After Dark). Thumbnail `brand_assets/VideoEditing.jpg` with a play button; it and the CTA "Watch the edits" open the [Video Gallery](#video-gallery). Stats: clip count (automatic) and `9:16 · Vertical Format`.
 5. **AI Drama** — AI-made vertical drama series, currently Episodes 1 to 5 of The Owner. Thumbnail `brand_assets/AIDrama-series.jpg` has a streaming-service look (built from the series poster, no third-party logo), and `streamStyle: true` swaps the round play button for a white "Play" button at the bottom. In its gallery each poster stays clear, with its own play button (`.vid-start`); the player bar appears once an episode starts, and the poster returns when it ends. Keep its key content in the middle square: desktop crops the sides, phones show them. The thumbnail and the CTA "Watch the episodes" open the [Video Gallery](#video-gallery). Stats: episode count (automatic) and `9:16 · Vertical Format`.
-6. **Short Film** — "Nagkataon (Coincidence)", an AI-made vertical short film of about 2 minutes, in the `shortFilms` array. Thumbnail `brand_assets/ShortFilm-nagkataon.jpg` shows the whole film poster with a soft blurred copy filling the sides (`posterFit: true` moves the Play button below the credit), the gallery cover is `brand_assets/videos/nagkataon.jpg`. Uses `streamStyle: true` like AI Drama.
+6. **Short Film** — "Nagkataon (Coincidence)", an AI-made vertical short film of about 2 minutes, in the `shortFilms` array. Thumbnail `brand_assets/ShortFilm-nagkataon.jpg` shows the whole film poster with a soft blurred copy filling the sides (`posterFit: true` moves the Play button below the credit), the gallery cover is `brand_assets/videos/nagkataon.jpg`. Both leave out the poster's Filipino tagline and keep the credit line. Uses `streamStyle: true` like AI Drama.
 7. **More Projects Coming Soon** — `comingSoon: true`, always kept last; CTA "Have a project in mind? Let's talk" → `#contact`.
 
 **To add a project:** append one object to the `projects` array **before** the `comingSoon` entry — nothing else to touch. Store its card image in `brand_assets/`. The dots, counter, peek labels, and wraparound all derive from `projects.length` automatically, so there's no HTML to duplicate and no JS to edit. Keep the `comingSoon` entry last.
@@ -172,6 +172,8 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-29 (poster) — Removed the tagline from the Short Film thumbnail and gallery cover.
+
 Last updated: 2026-12-29 (full screen) — Gallery videos now show the whole frame in full screen instead of being cropped.
 
 Last updated: 2026-12-29 — Added Episode 5 to AI Drama and a new **Short Film** project (Nagkataon) whose thumbnail shows the full poster. The gallery shows five clips in one row on desktop.
