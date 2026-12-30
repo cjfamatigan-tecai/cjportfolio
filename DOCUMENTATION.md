@@ -126,6 +126,8 @@ Dialog (`#vidModal`) opened by any project entry that has a `videos` array inste
 ### Education
 `id="education"`. Light section, bordered top. Single `.edu-card` — BS in Information Technology, San Pedro College of Business Administration.
 
+**Certificates & Training** (`#training`) sits below the degree: five `.cert-card` items (name and year) in `.cert-grid`, newest first. Taken from the Training list in the CV ("Software Engineer" there reads "Software Engineering" here). The five list items are not called certifications because their certificates are no longer available to show. To add one, copy an `<li class="edu-card cert-card">` line. Above the list, `.cert-features` holds one `.cert-feature` card per real certificate: Cybersecurity Awareness Training first as the most relevant (`brand_assets/cert-cybersecurity.jpg`, Yngen Datacom Corp., 2025), then TestDome Attention to Detail (`brand_assets/cert-testdome.jpg`, December 20, 2026) and the Facebook Ads Workshop (`brand_assets/cert-facebook-ads.jpg`, August 2026). Clicking a card shows its image in the `#certDialog` viewer; close with the X, Esc or a click outside. Signatures on the certificate pictures are blurred before publishing. To add one, copy a card and change the image, texts and `data-alt`.
+
 ### Mini Game
 `id="game"`. Light section, bordered top. Canvas-based endless-runner mini game ("Take a Break") with a persisted high score.
 
@@ -172,6 +174,8 @@ Per feedback, Projects copy (the `desc` fields in the `projects` array) avoids e
 | Google Translate | Third-party widget; translation quality/behavior outside this codebase's control. |
 
 ---
+Last updated: 2026-12-30 — Added **Certificates & Training** (the CV training list plus the Cybersecurity Awareness, TestDome and Facebook Ads Workshop certificates with a viewer) to the Education section.
+
 Last updated: 2026-12-29 (poster) — Removed the tagline from the Short Film thumbnail and gallery cover.
 
 Last updated: 2026-12-29 (full screen) — Gallery videos now show the whole frame in full screen instead of being cropped.
@@ -224,7 +228,7 @@ Last updated: 2026-12-26 (tools) — Added Adobe Premiere, Adobe After Effects a
 
 Last updated: 2026-12-26 (latest) — Added the **Video Editing** project with a video gallery dialog and three car reels (720p web copies in `brand_assets/videos/`). `serve.mjs` now serves `.mp4` with byte ranges so clips can be scrubbed locally.
 
-Last updated: 2026-12-26 — Restored the original galaxy design (starfield and shooting-stars hero, purple/pink glow) after trying a 70s poster and a black-and-white pixel version; both are kept in `../backup-70s-poster/` and `../backup-pixel-bw/`. Experience: the Yngen Datacom Corp dates now read "Feb 2024 - Sept 2026".
+Last updated: 2026-12-26 — Restored the original galaxy design (starfield and shooting-stars hero, purple/pink glow) after trying a 70s poster and a black-and-white pixel version (their backups were deleted on 2026-12-30). Experience: the Yngen Datacom Corp dates now read "Feb 2024 - Sept 2026".
 
 Last updated: 2026-08-14 (latest) — Two small Contact/footer tweaks. (1) **Footer bottom-bar text** changed from "Designed and built in the Philippines 🇵🇭" to "Working with direction, exceeding your expectation". (2) **Merged the two realtime displays:** removed the standalone date-strip pill and folded its full date + time into the Contact card's meta row, relabelled **Local Date & Time** (`#dateStrip`). The navbar keeps its own time-only `.live-clock`; the meta field is now driven by the date IIFE (not `.live-clock`) and uses `tabular-nums` so the ticking seconds don't jitter the row. Removed the unused `.date-strip*` CSS. Renamed the doc section Live Date Strip → [Local Date & Time](#local-date--time) and updated the ToC, Contact section, and Interactive Behaviors. Verified headlessly (meta shows the real Manila date + ticking time; navbar clock still time-only; footer text updated).
 

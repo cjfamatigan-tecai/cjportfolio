@@ -917,6 +917,26 @@
       border-color: #9B9B95;
       box-shadow: 0 10px 28px var(--accent-glow-1);
     }
+    .cert-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1060px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .cert-features { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); max-width: 1060px; margin: 0 auto 14px; }
+    .cert-feature { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: 100%; padding: 16px; text-align: left; cursor: pointer; font-family: inherit; }
+    .cert-feature img { width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: cover; object-position: top; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--edu-card-bord); }
+    .cert-feature-text { display: flex; flex-direction: column; gap: 4px; }
+    .cert-feature-title { color: var(--edu-title); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .cert-feature-sub { color: var(--edu-sub); font-size: 13px; line-height: 1.5; }
+    .cert-feature-cta { color: var(--edu-title); font-size: 13px; font-weight: 700; margin-top: 6px; }
+    .cert-feature:focus-visible, .cert-close:focus-visible { outline: 3px solid var(--accent-1); outline-offset: 3px; }
+    .cert-feature:active { transform: scale(0.99); }
+    .cert-dialog { margin: auto; padding: 0; border: none; border-radius: 16px; background: #FFFFFF; width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.55), 0 24px 64px var(--accent-glow-1); }
+    .cert-dialog::backdrop { background: rgba(8, 6, 16, 0.88); }
+    .cert-dialog img { display: block; width: auto; height: auto; max-width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
+    .cert-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: none; border-radius: 50%; background: #1C1C1C; color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; transition: transform 200ms ease; }
+    .cert-close:hover { transform: scale(1.08); } .cert-close:active { transform: scale(0.95); }
+    .cert-card { flex: 0 1 344px; display: flex; align-items: center; gap: 12px; padding: 18px 20px; }
+    @media (max-width: 640px) { .cert-card { flex-basis: 100%; } }
+    .cert-card .edu-dot { margin-top: 0; }
+    .cert-name { flex: 1; color: var(--edu-title); font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .cert-year { color: var(--edu-sub); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .edu-dot {
       width: 10px; height: 10px; border-radius: 50%;
       background: var(--accent-grad); flex-shrink: 0; margin-top: 4px;
@@ -1906,6 +1926,51 @@
         <p style="color:var(--edu-sub); font-size:13px; margin-top:4px;">San Pedro College of Business Administration, San Pedro, Laguna</p>
       </div>
     </div>
+
+    <!-- Certificates & training: certificates with a picture first, then other courses -->
+    <div id="training" class="text-center" style="margin:52px 0 22px; scroll-margin-top:110px;">
+      <h3 style="color:var(--lt-text); font-size:clamp(19px,2.4vw,24px); font-weight:800; letter-spacing:-0.03em;">Certificates &amp; Training</h3>
+    </div>
+    <div class="cert-features">
+      <button type="button" class="edu-card cert-feature" aria-haspopup="dialog" data-alt="Certificate of Completion presented to Christian Jay Famatigan for the Cybersecurity Awareness Training program of eight modules by Yngen Datacom Corp.">
+        <img src="brand_assets/cert-cybersecurity.jpg" alt="" width="1396" height="986" decoding="async">
+        <span class="cert-feature-text">
+          <span class="cert-feature-title">Cybersecurity Awareness Training</span>
+          <span class="cert-feature-sub">Yngen Datacom Corp., 8 modules</span>
+          <span class="cert-feature-sub">Completed 2025</span>
+          <span class="cert-feature-cta">View certificate <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </button>
+      <button type="button" class="edu-card cert-feature" aria-haspopup="dialog" data-alt="TestDome certificate: Christian Jay Famatigan passed the Attention to Detail test on December 20, 2026, ranking in the top 25%">
+        <img src="brand_assets/cert-testdome.jpg" alt="" width="734" height="664" decoding="async">
+        <span class="cert-feature-text">
+          <span class="cert-feature-title">Attention to Detail Skills Test</span>
+          <span class="cert-feature-sub">TestDome, ranked in the top 25%</span>
+          <span class="cert-feature-sub">Passed December 20, 2026</span>
+          <span class="cert-feature-cta">View certificate <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </button>
+      <button type="button" class="edu-card cert-feature" aria-haspopup="dialog" data-alt="Certificate of Completion presented to Christian Jay Famatigan for the 5-Day Advanced Facebook Ads Workshop by Excelerate Digital Marketing">
+        <img src="brand_assets/cert-facebook-ads.jpg" alt="" width="712" height="570" decoding="async">
+        <span class="cert-feature-text">
+          <span class="cert-feature-title">5-Day Advanced Facebook Ads Workshop</span>
+          <span class="cert-feature-sub">Excelerate Digital Marketing</span>
+          <span class="cert-feature-sub">Completed August 2026</span>
+          <span class="cert-feature-cta">View certificate <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </button>
+    </div>
+    <dialog class="cert-dialog" id="certDialog" aria-label="Certificate">
+      <button type="button" class="cert-close" id="certClose" aria-label="Close certificate">&times;</button>
+      <img id="certImg" alt="">
+    </dialog>
+    <ul class="cert-grid">
+      <li class="edu-card cert-card"><span class="edu-dot" aria-hidden="true"></span><span class="cert-name">Customer Service Retail</span><span class="cert-year">2023</span></li>
+      <li class="edu-card cert-card"><span class="edu-dot" aria-hidden="true"></span><span class="cert-name">Google Workspace</span><span class="cert-year">2023</span></li>
+      <li class="edu-card cert-card"><span class="edu-dot" aria-hidden="true"></span><span class="cert-name">Software Engineering</span><span class="cert-year">2022</span></li>
+      <li class="edu-card cert-card"><span class="edu-dot" aria-hidden="true"></span><span class="cert-name">Computer Literacy</span><span class="cert-year">2022</span></li>
+      <li class="edu-card cert-card"><span class="edu-dot" aria-hidden="true"></span><span class="cert-name">Robotics and Animation</span><span class="cert-year">2022</span></li>
+    </ul>
   </div>
 </section>
 
@@ -2600,6 +2665,18 @@
       goTo(projects.findIndex(p => p.title === b.dataset.project));
       document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
     }));
+
+    /* ---- Certificate viewer ---- */
+    const certDialog = document.getElementById('certDialog');
+    const certImg = document.getElementById('certImg');
+    document.querySelectorAll('.cert-feature').forEach(btn => btn.addEventListener('click', () => {
+      const thumb = btn.querySelector('img');
+      certImg.src = thumb.src; certImg.alt = btn.dataset.alt;
+      certImg.width = thumb.getAttribute('width'); certImg.height = thumb.getAttribute('height');
+      certDialog.showModal();
+    }));
+    document.getElementById('certClose').addEventListener('click', () => certDialog.close());
+    certDialog.addEventListener('click', e => { if (e.target === certDialog) certDialog.close(); });
 
     /* ---- Video gallery ---- */
     const vidModal = document.getElementById('vidModal');
